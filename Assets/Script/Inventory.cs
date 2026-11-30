@@ -46,21 +46,23 @@ public class Inventory : MonoBehaviour
         {
             Item item = items[i];
 
-            GameObject itemObject = item.gameObject;
-
             items.RemoveAt(i);
 
-            Vector3 position = transform.position + transform.forward + Vector3.up;
+            float dropSpacing = 1f;
 
-            Quaternion rotation = Quaternion.Euler(0, 180, 0) * transform.rotation;
+            Vector3 dropPosition = transform.position
+                                 + transform.forward * 0.4f
+                                 + transform.right * (items.Count * dropSpacing)
+                                 + Vector3.up;
 
-            item.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+            item.transform.position = dropPosition;
 
-            GameObject newItem = Instantiate(itemObject, position, rotation, worldItems);
+            item.transform.rotation = Quaternion.Euler(0, 180, 0)
+                                    * transform.rotation;
 
-            newItem.SetActive(true);
+            item.transform.SetParent(worldItems);
 
-            Destroy(itemObject);
+            item.gameObject.SetActive(true);
         }
     }
 
