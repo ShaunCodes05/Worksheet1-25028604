@@ -5,12 +5,18 @@ using static UnityEngine.Rendering.VirtualTexturing.Debugging;
 
 public class Inventory : MonoBehaviour
 {
-    public List<Item> items= new List<Item>();
+    public List<Item> items = new List<Item>();
+
+    [Header("Properties")]
 
     public Transform worldItems;
-
     public GameCon gameManager;
 
+    [Header("Drop Settings")]
+
+    public float dropDistance = 2f;
+    public float dropSpacing = 1.5f;
+    public float dropHeight = 1f;
     void Start()
     {
         gameManager = FindAnyObjectByType<GameCon>();
@@ -51,9 +57,9 @@ public class Inventory : MonoBehaviour
             float dropSpacing = 1f;
 
             Vector3 dropPosition = transform.position
-                                 + transform.forward * 0.4f
-                                 + transform.right * (items.Count * dropSpacing)
-                                 + Vector3.up;
+                     + transform.forward * dropDistance
+                     + transform.right * (items.Count * dropSpacing)
+                     + Vector3.up * dropHeight;
 
             item.transform.position = dropPosition;
 
@@ -73,10 +79,8 @@ public class Inventory : MonoBehaviour
         if (item != null)
         {
             Debug.Log("hit item");
-           
-            AddItemToInventory((Item)item);
+            AddItemToInventory(item);
         }
-  
     }
-   
+
 }
