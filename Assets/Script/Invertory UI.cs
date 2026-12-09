@@ -10,6 +10,7 @@ public class InventoryUI : MonoBehaviour
 
     private void OnEnable()
     {
+        // Refreshes the inventory when inventory is opened
         RefreshInventory();
     }
 
@@ -17,11 +18,14 @@ public class InventoryUI : MonoBehaviour
     {
         Debug.Log("Refreshing Inventory UI");
 
+        // Loops through every button in the button list
         foreach (GameObject button in buttons)
         {
+            // Hides each button before updating the inventory display
             button.SetActive(false);
         }
 
+        // Loops through all the items currently in the inventory
         for (int i = 0; i < inventory.items.Count; i++)
         {
             if (i < buttons.Count)

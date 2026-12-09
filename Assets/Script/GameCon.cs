@@ -4,6 +4,7 @@ using UnityEngine;
 
 public abstract class GameStateBase
 {
+    // Stores a reference to the main GameCon controller
     protected GameCon controller;
 
     public GameObject ItemUI;
@@ -23,13 +24,16 @@ public class GAMEPLAY : GameStateBase
 {
     public override void Enter()
     {
+        //game speed
         Time.timeScale = 1.0f;
 
+        // // Hides the inventory UI during gameplay.
         ItemUI.SetActive(false);
     }
 
     public override void Update()
     {
+        //changes game state to pause when the enter is pressed
         if (Input.GetKeyDown(KeyCode.Return))
         {
             controller.ChangeState(controller.PAUSE);
@@ -45,8 +49,10 @@ public class PAUSE : GameStateBase
 {
     public override void Enter()
     {
+        //pauses game 
         Time.timeScale = 0.0f;
 
+        //shows UI
         ItemUI.SetActive(true);
 
         Cursor.lockState = CursorLockMode.None;
@@ -90,20 +96,27 @@ public class GameCon : MonoBehaviour
         GAMEPLAY.Initialize(this, ItvMen);
         PAUSE.Initialize(this, ItvMen);
 
+        // Starts the game in the gameplay state.
         ChangeState(GAMEPLAY);
     }
 
     void Update()
     {
+        // Updates the current state if one exists.
         currentState?.Update();
     }
 
     public void ChangeState(GameStateBase newState)
     {
+        // Stops if the new state is invalid or already active.
         if (newState == null || newState == currentState) return;
 
         currentState?.Exit();
+
+        // Changes the current state.
         currentState = newState;
+
+
         currentState.Enter();
     }
 }
